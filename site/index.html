@@ -1,0 +1,559 @@
+<title>Meridian</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Meridian tells a man what to wear today, from what he already owns, and what is missing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+<style>
+/* Layout: Apple-style product page. One idea per section, large type, the app shown in phone frames.
+   Single light theme by choice: Meridian is a bone-and-charcoal brand. Every colour is set explicitly. */
+:root {
+  --bone: #F2EEE7;
+  --page: #EDE8E0;
+  --charcoal: #22201E;
+  --camel: #B08A56;
+  --taupe: #8A8378;
+  --rule: #D8D0C2;
+  --red: #7A1F1B;
+  --ink-soft: #4A4642;
+  --hardware: #1B1A18;
+
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --text: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --wrap: 1080px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bone);
+  color: var(--charcoal);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bone);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--camel); outline-offset: 3px; }
+
+.wrap {
+  max-width: var(--wrap); margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.label {
+  font: 600 12px/1.2 var(--text);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--camel);
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(52px, 9vw, 112px); line-height: 0.98; letter-spacing: -0.02em; }
+h2 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -0.015em; }
+h3 { font-size: 26px; line-height: 1.15; }
+.lede { font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: var(--ink-soft); max-width: 34ch; margin: 0; text-wrap: pretty; }
+p { margin: 0; text-wrap: pretty; }
+
+/* Navigation */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(242, 238, 231, 0.86);
+  backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav .wrap { display: flex; align-items: center; gap: 28px; min-height: 52px; }
+.brand { font: 500 21px/1 var(--display); letter-spacing: 0.01em; text-decoration: none; margin-right: auto; }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { font-size: 13px; text-decoration: none; color: var(--ink-soft); transition: color 200ms; }
+.nav-links a:hover { color: var(--charcoal); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 600 12px/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--charcoal); color: var(--bone); text-decoration: none;
+  padding: 0 18px; min-height: 36px; border: 0; cursor: pointer;
+  transition: opacity 200ms;
+}
+.btn:hover { opacity: 0.82; }
+.btn.lg { min-height: 50px; padding: 0 28px; font-size: 13px; }
+.link { font-size: 17px; color: var(--charcoal); text-decoration: none; border-bottom: 1px solid var(--camel); padding-bottom: 2px; }
+.link:hover { border-color: var(--charcoal); }
+
+/* Hero */
+.hero { padding-block: clamp(64px, 10vw, 120px) 0; text-align: center; overflow: hidden; }
+.hero .label { margin-bottom: 22px; }
+.hero .lede { margin: 26px auto 0; text-align: center; max-width: 30ch; }
+.hero-cta { display: flex; gap: 26px; justify-content: center; align-items: center; margin-top: 36px; flex-wrap: wrap; }
+.hero-stage { margin-top: clamp(56px, 8vw, 88px); display: flex; justify-content: center; align-items: flex-end; gap: clamp(16px, 4vw, 48px); }
+.hero-stage .phone.side { transform: translateY(48px) scale(0.86); opacity: 0.96; }
+.hero-stage .phone.side:first-child { transform-origin: right bottom; }
+.hero-stage .phone.side:last-child { transform-origin: left bottom; }
+@media (max-width: 760px) { .hero-stage .phone.side { display: none; } }
+
+/* Load sequence: one orchestrated moment. Resting state is fully visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .label, .hero h1, .hero .lede, .hero-cta { animation: rise 900ms var(--ease) both; }
+  .hero h1 { animation-delay: 80ms; }
+  .hero .lede { animation-delay: 180ms; }
+  .hero-cta { animation-delay: 260ms; }
+  .hero-stage .phone { animation: rise 1100ms var(--ease) both; animation-delay: 340ms; }
+  .hero-stage .phone.side { animation-name: rise-side; animation-delay: 480ms; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rise-side { from { opacity: 0; transform: translateY(70px) scale(0.86); } }
+
+/* Sections */
+section { scroll-margin-top: 64px; }
+.band { padding-block: clamp(88px, 12vw, 150px); }
+.band.page { background: var(--page); }
+.band.dark { background: var(--charcoal); color: var(--bone); }
+.band.dark .lede { color: #C9C2B6; }
+.band.dark .label { color: var(--camel); }
+.center { text-align: center; }
+.center .lede { margin-left: auto; margin-right: auto; }
+.intro { display: grid; gap: 20px; }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
+.split.flip .copy { order: 2; }
+.split > * { min-width: 0; }
+.copy { display: grid; gap: 22px; align-content: start; }
+.figure { display: flex; justify-content: center; }
+@media (max-width: 820px) {
+  .split { grid-template-columns: 1fr; }
+  .split.flip .copy { order: 0; }
+}
+
+.points { list-style: none; margin: 14px 0 0; padding: 0; border-top: 2px solid var(--charcoal); }
+.points li { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.points li b { font-weight: 600; }
+.points li span { color: var(--ink-soft); }
+.dark .points { border-top-color: var(--bone); }
+.dark .points li { border-bottom-color: #3A3733; }
+.dark .points li span { color: #C9C2B6; }
+@media (max-width: 480px) { .points li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Steps: a real sequence, so numbered */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(48px, 7vw, 72px); border-top: 2px solid var(--charcoal); }
+.step { padding: 28px 28px 8px 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.step + .step { padding-left: 28px; border-left: 1px solid var(--rule); }
+.step .n { font: 400 44px/1 var(--display); font-variant-numeric: lining-nums; }
+.step p { color: var(--ink-soft); font-size: 16px; }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; }
+  .step, .step + .step { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+}
+
+/* Closing */
+.closing { padding-block: clamp(96px, 13vw, 170px); text-align: center; }
+.closing h2 { font-size: clamp(46px, 7.4vw, 92px); }
+.closing .lede { margin: 24px auto 0; }
+.closing .hero-cta { margin-top: 40px; }
+footer { border-top: 2px solid var(--charcoal); padding-block: 28px 40px; font-size: 13px; color: var(--taupe); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+
+/* ---------- Phone and the app inside it ---------- */
+.phone {
+  width: 300px; max-width: 100%; aspect-ratio: 300 / 620;
+  background: var(--hardware); border-radius: 48px; padding: 11px;
+  box-shadow: 0 40px 80px -30px rgba(34, 32, 30, 0.45), inset 0 0 0 1.5px #3A3834;
+  flex-shrink: 0; position: relative;
+}
+.phone.sm { width: 260px; }
+.screen {
+  height: 100%; border-radius: 38px; overflow: hidden; background: var(--bone);
+  display: flex; flex-direction: column; color: var(--charcoal);
+  font-family: var(--text); font-size: 11px; line-height: 1.4; text-align: left;
+  position: relative;
+}
+.island { position: absolute; top: 9px; left: 50%; translate: -50% 0; width: 84px; height: 24px; background: var(--hardware); border-radius: 14px; }
+.status { display: flex; justify-content: space-between; padding: 12px 24px 0; font: 600 11px/1 var(--text); height: 36px; align-items: center; }
+.app-top { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 16px 6px; }
+.app-top .m { font: 500 15px/1 var(--display); }
+.app-top .s { font: 600 7.5px/1 var(--text); letter-spacing: 0.16em; text-transform: uppercase; }
+.app-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.app-head { padding: 10px 16px 10px; display: grid; gap: 5px; border-bottom: 2px solid var(--charcoal); }
+.a-label { font: 600 7.5px/1.2 var(--text); letter-spacing: 0.16em; text-transform: uppercase; color: var(--camel); }
+.a-title { font: 400 24px/1.02 var(--display); letter-spacing: -0.01em; }
+.a-cap { color: var(--taupe); font-size: 9.5px; }
+.tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--charcoal); padding: 10px 6px 18px; }
+.tabbar span { text-align: center; font: 600 7px/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--taupe); }
+.tabbar span.on { color: var(--charcoal); }
+
+.look { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border-bottom: 1px solid var(--rule); }
+.piece { background: var(--bone); padding: 8px 10px 9px; display: grid; gap: 6px; }
+.swatch { aspect-ratio: 4 / 3; position: relative; overflow: hidden; }
+.swatch::after { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 4px); }
+.piece b { font-weight: 600; font-size: 9.5px; display: block; }
+.piece i { font-style: normal; color: var(--taupe); font-size: 8.5px; }
+.note { padding: 10px 16px; font-size: 10px; color: var(--ink-soft); }
+
+.rows { padding: 0 16px; }
+.row { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.row .sw { width: 30px; height: 30px; }
+.row b { font-weight: 600; font-size: 10px; display: block; }
+.row i { font-style: normal; color: var(--taupe); font-size: 8.5px; }
+.row em { font-style: normal; font: 400 15px/1 var(--display); font-variant-numeric: lining-nums; }
+.sub { padding: 12px 16px 6px; border-bottom: 2px solid var(--charcoal); display: flex; justify-content: space-between; align-items: baseline; }
+.gap-row { padding: 9px 16px; border-bottom: 1px solid var(--rule); display: grid; gap: 3px; }
+.gap-row b { font: 400 13px/1.15 var(--display); }
+.gap-row span { color: var(--taupe); font-size: 9px; }
+
+.item { padding: 12px 16px 0; display: grid; gap: 8px; }
+.item .swatch { aspect-ratio: 16 / 10; }
+.item .name { font: 400 17px/1.1 var(--display); }
+.checks { margin: 4px 16px 0; border-top: 2px solid var(--charcoal); }
+.checks div { display: grid; grid-template-columns: 1fr auto; padding: 6.5px 0; border-bottom: 1px solid var(--rule); font-size: 9.5px; }
+.checks span { color: var(--taupe); }
+.a-btn { margin: 12px 16px 0; background: var(--charcoal); color: var(--bone); text-align: center; padding: 10px; font: 600 7.5px/1 var(--text); letter-spacing: 0.16em; text-transform: uppercase; }
+
+.chat { padding: 12px 16px; display: grid; gap: 12px; align-content: start; }
+.ask { justify-self: end; max-width: 82%; background: var(--charcoal); color: var(--bone); padding: 8px 10px; font-size: 10px; }
+.answer { display: grid; gap: 8px; }
+.answer p { font-size: 10px; color: var(--charcoal); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.trio .swatch { aspect-ratio: 1; }
+.trio i { font-style: normal; font-size: 8px; color: var(--taupe); display: block; margin-top: 3px; }
+.input { margin: auto 16px 10px; border-top: 1px solid var(--rule); padding-top: 9px; color: var(--taupe); font-size: 9.5px; display: flex; justify-content: space-between; }
+.input b { color: var(--charcoal); font: 600 7.5px/1 var(--text); letter-spacing: 0.16em; }
+
+.blend { padding: 4px 16px 0; }
+.blend .row { grid-template-columns: 1fr auto; }
+.bar { grid-column: 1 / -1; height: 3px; background: var(--rule); margin-top: 6px; }
+.bar i { display: block; height: 100%; background: var(--charcoal); }
+.signal { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.signal b { font-weight: 600; font-size: 10px; }
+.signal span { color: var(--taupe); font-size: 8.5px; grid-column: 1; }
+.signal u { grid-row: 1 / span 2; grid-column: 2; align-self: center; text-decoration: none; font: 600 7px/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal); border-bottom: 1px solid var(--charcoal); padding-bottom: 1px; }
+
+/* Garment colours, used only inside the phone */
+.c-choc { background: #4A3426; }
+.c-oat { background: #DCD3C4; }
+.c-char { background: #33312E; }
+.c-suede { background: #9A7650; }
+.c-navy { background: #26303F; }
+.c-stone { background: #BFB4A1; }
+.c-flannel { background: #8E8A84; }
+.c-olive { background: #5A5A40; }
+.c-white { background: #F7F4EE; box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* Two phones side by side in one section */
+.pair { display: flex; gap: clamp(16px, 3vw, 32px); justify-content: center; flex-wrap: wrap; }
+</style>
+
+<nav class="nav" aria-label="Meridian">
+  <div class="wrap">
+    <a class="brand" href="#top">Meridian</a>
+    <div class="nav-links">
+      <a href="#today">Today</a>
+      <a href="#wardrobe">Wardrobe</a>
+      <a href="#shop">Shop</a>
+      <a href="#stylist">Stylist</a>
+      <a href="#privacy">Privacy</a>
+    </div>
+    <a class="btn" href="#get">Coming to iPhone</a>
+  </div>
+</nav>
+<style>@media (max-width: 720px) { .nav-links { display: none; } }</style>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="label">Meridian for iPhone</div>
+    <h1>Men's style,<br>decided.</h1>
+    <p class="lede">What to wear today, from what you already own. And what is missing.</p>
+    <div class="hero-cta">
+      <a class="btn lg" href="#get">Coming to iPhone</a>
+      <a class="link" href="#how">See how it works</a>
+    </div>
+  </div>
+
+  <div class="hero-stage" aria-hidden="true">
+    <!-- Wardrobe -->
+    <div class="phone sm side"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>100%</span></div>
+      <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+      <div class="app-body">
+        <div class="app-head"><span class="a-label">Wardrobe</span><span class="a-title">What you own.</span></div>
+        <div class="rows">
+          <div class="row"><span class="sw c-choc"></span><span><b>Brushed wool overshirt</b><i>Worn 14 times</i></span><em>14</em></div>
+          <div class="row"><span class="sw c-oat"></span><span><b>Fine gauge roll-neck</b><i>Worn 11 times</i></span><em>11</em></div>
+          <div class="row"><span class="sw c-navy"></span><span><b>Navy chore jacket</b><i>Worn 9 times</i></span><em>9</em></div>
+          <div class="row"><span class="sw c-stone"></span><span><b>Stone chinos</b><i>Worn 8 times</i></span><em>8</em></div>
+          <div class="row"><span class="sw c-suede"></span><span><b>Suede chukka</b><i>Worn 7 times</i></span><em>7</em></div>
+          <div class="row"><span class="sw c-white"></span><span><b>White oxford shirt</b><i>Worn 3 times</i></span><em>3</em></div>
+        </div>
+      </div>
+      <div class="tabbar"><span>Today</span><span class="on">Wardrobe</span><span>Shop</span><span>Stylist</span></div>
+    </div></div>
+
+    <!-- Today -->
+    <div class="phone"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>100%</span></div>
+      <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+      <div class="app-body">
+        <div class="app-head">
+          <span class="a-label">Today · Dinner at eight</span>
+          <span class="a-title">Weight,<br>not layers.</span>
+          <span class="a-cap">Thursday · 9°C · Rain late</span>
+        </div>
+        <div class="look">
+          <div class="piece"><div class="swatch c-choc"></div><span><b>Overshirt</b><i>Brushed wool</i></span></div>
+          <div class="piece"><div class="swatch c-oat"></div><span><b>Roll-neck</b><i>Fine gauge merino</i></span></div>
+          <div class="piece"><div class="swatch c-char"></div><span><b>Trousers</b><i>Charcoal wool</i></span></div>
+          <div class="piece"><div class="swatch c-suede"></div><span><b>Chukka</b><i>Camel suede</i></span></div>
+        </div>
+        <p class="note">One heavy layer does what three thin ones cannot. Chocolate on oat, one note of camel at the foot.</p>
+      </div>
+      <div class="tabbar"><span class="on">Today</span><span>Wardrobe</span><span>Shop</span><span>Stylist</span></div>
+    </div></div>
+
+    <!-- Stylist -->
+    <div class="phone sm side"><div class="screen">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span>100%</span></div>
+      <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+      <div class="app-body">
+        <div class="app-head"><span class="a-label">Stylist</span><span class="a-title">Ask.</span></div>
+        <div class="chat">
+          <div class="ask">Dinner tonight, casual restaurant, it's cold.</div>
+          <div class="answer">
+            <span class="a-label">One look, from what you own</span>
+            <div class="trio">
+              <div><div class="swatch c-navy"></div><i>Quarter-zip</i></div>
+              <div><div class="swatch c-char"></div><i>Trousers</i></div>
+              <div><div class="swatch c-suede"></div><i>Suede</i></div>
+            </div>
+            <p>Weight on top, nothing fussy under it. Suede, not the sneaker. It's wet.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar"><span>Today</span><span>Wardrobe</span><span>Shop</span><span class="on">Stylist</span></div>
+    </div></div>
+  </div>
+</header>
+
+<section class="band page" id="how">
+  <div class="wrap">
+    <div class="intro center">
+      <div class="label">How it works</div>
+      <h2>Three steps.<br>Then every morning is one.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Photograph what you wear most.</h3><p>Start with a few pieces on a bed or a hanger. Meridian tags the colour, the cloth and the category. Add the rest when you like.</p></div>
+      <div class="step"><span class="n">2</span><h3>Set your style blend.</h3><p>Pick between pairs of looks. No sliders full of adjectives. Your blend tells every part of the app what suits you.</p></div>
+      <div class="step"><span class="n">3</span><h3>Open Today.</h3><p>One outfit, built from your wardrobe, for the weather and the day ahead. With the reason it works.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="today">
+  <div class="wrap split">
+    <div class="copy">
+      <div class="label">Today</div>
+      <h2>One look.<br>Every morning.</h2>
+      <p class="lede">Meridian reads the weather and your day, then builds one outfit from clothes you already own. One answer, because the value is removing the choice.</p>
+      <ul class="points">
+        <li><b>From your wardrobe</b><span>Every piece is something you own.</span></li>
+        <li><b>For the day</b><span>Weather and occasion shape the look.</span></li>
+        <li><b>With a reason</b><span>A short note on why it works, so next time you know.</span></li>
+      </ul>
+    </div>
+    <div class="figure" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>7:12</span><span>100%</span></div>
+        <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+        <div class="app-body">
+          <div class="app-head">
+            <span class="a-label">Today · Client lunch, 1pm</span>
+            <span class="a-title">Navy, warmed<br>with brown.</span>
+            <span class="a-cap">Tuesday · 17°C · Light rain</span>
+          </div>
+          <div class="look">
+            <div class="piece"><div class="swatch c-navy"></div><span><b>Chore jacket</b><i>Navy cotton twill</i></span></div>
+            <div class="piece"><div class="swatch c-white"></div><span><b>Oxford shirt</b><i>White</i></span></div>
+            <div class="piece"><div class="swatch c-stone"></div><span><b>Chinos</b><i>Stone</i></span></div>
+            <div class="piece"><div class="swatch c-suede"></div><span><b>Loafers</b><i>Brown suede</i></span></div>
+          </div>
+          <p class="note">One dark, one light, one neutral. The brown warms the navy. Smart enough for lunch, easy at the desk.</p>
+        </div>
+        <div class="tabbar"><span class="on">Today</span><span>Wardrobe</span><span>Shop</span><span>Stylist</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band page" id="wardrobe">
+  <div class="wrap split flip">
+    <div class="copy">
+      <div class="label">Wardrobe</div>
+      <h2>Everything you own, put to work.</h2>
+      <p class="lede">See what you wear, what you never touch, and the few holes that stop the rest from working. Each one named, with the reason.</p>
+      <ul class="points">
+        <li><b>Your rotation</b><span>Every piece, with how often you wear it.</span></li>
+        <li><b>The gaps</b><span>What is missing, and which outfits it would finish.</span></li>
+        <li><b>Your photos</b><span>Stored privately. Delete any of them, any time.</span></li>
+      </ul>
+    </div>
+    <div class="figure" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span>100%</span></div>
+        <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+        <div class="app-body">
+          <div class="app-head"><span class="a-label">Wardrobe · 34 pieces</span><span class="a-title">What you own.</span></div>
+          <div class="rows">
+            <div class="row"><span class="sw c-choc"></span><span><b>Brushed wool overshirt</b><i>Last worn Thursday</i></span><em>14</em></div>
+            <div class="row"><span class="sw c-navy"></span><span><b>Navy chore jacket</b><i>Last worn Tuesday</i></span><em>9</em></div>
+            <div class="row"><span class="sw c-olive"></span><span><b>Olive field jacket</b><i>Not worn this season</i></span><em>0</em></div>
+          </div>
+          <div class="sub"><span class="a-label">Missing</span><span class="a-cap">3 gaps</span></div>
+          <div class="gap-row"><b>Grey flannel trousers</b><span>Would finish 6 outfits with jackets you own.</span></div>
+          <div class="gap-row"><b>A dark knit tie</b><span>Your shirts have nothing for evenings.</span></div>
+          <div class="gap-row"><b>Black leather boots</b><span>Everything you own for rain is brown.</span></div>
+        </div>
+        <div class="tabbar"><span>Today</span><span class="on">Wardrobe</span><span>Shop</span><span>Stylist</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap split">
+    <div class="copy">
+      <div class="label">Shop</div>
+      <h2>Only what is missing.</h2>
+      <p class="lede">Shop starts from the gaps in your wardrobe. Every suggestion answers four questions before you ask them.</p>
+      <ul class="points">
+        <li><b>Why this</b><span>The gap it fills, in one line.</span></li>
+        <li><b>What it works with</b><span>The pieces you own that it pairs with.</span></li>
+        <li><b>Fit</b><span>How it is cut, against how you like things to sit.</span></li>
+        <li><b>Where to buy</b><span>Sold where you live, at the price shown. You buy from the retailer.</span></li>
+      </ul>
+    </div>
+    <div class="figure" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span>100%</span></div>
+        <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+        <div class="app-body">
+          <div class="app-head"><span class="a-label">Shop · Fills a gap</span><span class="a-title">What is missing.</span></div>
+          <div class="item">
+            <div class="swatch c-flannel"></div>
+            <span class="a-label">Grey flannel trousers</span>
+            <span class="name">Mid-grey wool flannel, straight leg</span>
+          </div>
+          <div class="checks">
+            <div><b>Why this</b><span>No grey trouser yet</span></div>
+            <div><b>Works with</b><span>6 pieces you own</span></div>
+            <div><b>Fit</b><span>Straight, as you prefer</span></div>
+            <div><b>Where</b><span>Ships to you</span></div>
+          </div>
+          <div class="a-btn">View at retailer</div>
+        </div>
+        <div class="tabbar"><span>Today</span><span>Wardrobe</span><span class="on">Shop</span><span>Stylist</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="stylist">
+  <div class="wrap split flip">
+    <div class="copy">
+      <div class="label">Stylist</div>
+      <h2>Describe the day. Get the look.</h2>
+      <p class="lede">Type a situation, not a garment. The Stylist answers with one look from your wardrobe and a sentence on why.</p>
+      <ul class="points">
+        <li><b>A situation</b><span>"Dinner tonight, casual restaurant, it's cold."</span></li>
+        <li><b>One answer</b><span>A look built from what you own.</span></li>
+        <li><b>The working</b><span>What it chose, what it left out, and why.</span></li>
+      </ul>
+    </div>
+    <div class="figure" aria-hidden="true">
+      <div class="phone"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>18:40</span><span>100%</span></div>
+        <div class="app-top"><span class="m">Meridian</span><span class="s">Setup</span></div>
+        <div class="app-body">
+          <div class="app-head"><span class="a-label">Stylist</span><span class="a-title">Ask your stylist.</span></div>
+          <div class="chat">
+            <div class="ask">Dinner tonight, casual restaurant, it's cold.</div>
+            <div class="answer">
+              <span class="a-label">One look, from what you own</span>
+              <div class="trio">
+                <div><div class="swatch c-navy"></div><i>Quarter-zip</i></div>
+                <div><div class="swatch c-char"></div><i>Wool trousers</i></div>
+                <div><div class="swatch c-suede"></div><i>Suede chukka</i></div>
+              </div>
+              <p>Weight on top, nothing fussy under it. You wore the roll-neck yesterday, so the quarter-zip takes it. Suede, not the sneaker. It's wet.</p>
+            </div>
+          </div>
+          <div class="input"><span>Type a situation…</span><b>SEND</b></div>
+        </div>
+        <div class="tabbar"><span>Today</span><span>Wardrobe</span><span>Shop</span><span class="on">Stylist</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band page" id="privacy">
+  <div class="wrap">
+    <div class="intro center">
+      <div class="label">Setup</div>
+      <h2>Your taste, set by you.<br>Your data, kept by you.</h2>
+      <p class="lede">Set your style blend once. Then see every signal Meridian holds about you, where it came from, and delete any of it.</p>
+    </div>
+    <div class="pair" style="margin-top: clamp(48px, 7vw, 72px);" aria-hidden="true">
+      <div class="phone sm"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span>100%</span></div>
+        <div class="app-top"><span class="m">Meridian</span><span class="s">Close</span></div>
+        <div class="app-body">
+          <div class="app-head"><span class="a-label">Setup · Style blend</span><span class="a-title">You are not<br>one type.</span></div>
+          <div class="blend">
+            <div class="row"><b>Quiet tailoring</b><em>50</em><div class="bar"><i style="width: 50%"></i></div></div>
+            <div class="row"><b>Workwear</b><em>30</em><div class="bar"><i style="width: 30%"></i></div></div>
+            <div class="row"><b>Sport</b><em>20</em><div class="bar"><i style="width: 20%"></i></div></div>
+          </div>
+          <p class="note">Today, Shop and the Stylist all read from this blend.</p>
+        </div>
+      </div></div>
+      <div class="phone sm"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span>100%</span></div>
+        <div class="app-top"><span class="m">Meridian</span><span class="s">Close</span></div>
+        <div class="app-body">
+          <div class="app-head"><span class="a-label">Setup · Privacy and data</span><span class="a-title">What Meridian knows.</span></div>
+          <div class="rows">
+            <div class="signal"><b>Wardrobe photos</b><span>Added by you · 34 pieces</span><u>Delete</u></div>
+            <div class="signal"><b>Style blend</b><span>From your choices</span><u>Delete</u></div>
+            <div class="signal"><b>Wear history</b><span>From looks you marked worn</span><u>Delete</u></div>
+            <div class="signal"><b>City, for weather</b><span>City only, never exact location</span><u>Delete</u></div>
+          </div>
+          <p class="note">Signed in with Apple. Every row can be deleted.</p>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="get">
+  <div class="wrap">
+    <div class="label" style="margin-bottom: 22px;">Meridian for iPhone</div>
+    <h2>Get dressed.<br>Get on with it.</h2>
+    <p class="lede">Meridian is in development for iPhone. Built on what you already own.</p>
+    <div class="hero-cta">
+      <a class="btn lg" href="#top">Back to top</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Meridian. Men's style, decided.</span>
+    <span>iPhone app in development. Screens show example content.</span>
+  </div>
+</footer>
